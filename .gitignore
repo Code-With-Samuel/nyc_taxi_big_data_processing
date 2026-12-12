@@ -1,5 +1,7 @@
 .venv/
+.spark_tmp
 assignment_requirements/
+__pycache__
 
 # data:
 data/interim/*
@@ -16,4 +18,4 @@ results/predictions/all_models_test/*
 
 #sql
 sql/
-.spark_tmp
+
