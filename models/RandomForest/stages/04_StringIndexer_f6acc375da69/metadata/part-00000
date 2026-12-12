@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.StringIndexerModel","timestamp":1797069705763,"sparkVersion":"3.5.8","uid":"StringIndexer_f6acc375da69","paramMap":{"outputCol":"pickup_hour_idx","inputCol":"pickup_hour","handleInvalid":"keep"},"defaultParamMap":{"outputCol":"StringIndexer_f6acc375da69__output","handleInvalid":"error","stringOrderType":"frequencyDesc"}}

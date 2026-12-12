@@ -1,0 +1,19 @@
+.venv/
+assignment_requirements/
+
+# data:
+data/interim/*
+data/local_exports/*
+data/processed/*
+data/raw/*
+data/reference/*
+
+# results:
+results/analysis/*
+results/audit/*
+results/metrics/*
+results/predictions/all_models_test/*
+
+#sql
+sql/
+.spark_tmp

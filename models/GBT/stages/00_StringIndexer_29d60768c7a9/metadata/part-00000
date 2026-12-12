@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.StringIndexerModel","timestamp":1797069980081,"sparkVersion":"3.5.8","uid":"StringIndexer_29d60768c7a9","paramMap":{"outputCol":"VendorID_idx","inputCol":"VendorID","handleInvalid":"keep"},"defaultParamMap":{"outputCol":"StringIndexer_29d60768c7a9__output","handleInvalid":"error","stringOrderType":"frequencyDesc"}}

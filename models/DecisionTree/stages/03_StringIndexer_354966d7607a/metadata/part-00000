@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.StringIndexerModel","timestamp":1797068086826,"sparkVersion":"3.5.8","uid":"StringIndexer_354966d7607a","paramMap":{"inputCol":"DOLocationID","outputCol":"DOLocationID_idx","handleInvalid":"keep"},"defaultParamMap":{"stringOrderType":"frequencyDesc","outputCol":"StringIndexer_354966d7607a__output","handleInvalid":"error"}}

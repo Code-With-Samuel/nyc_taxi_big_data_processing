@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.StringIndexerModel","timestamp":1797068087142,"sparkVersion":"3.5.8","uid":"StringIndexer_f2f6a128e7de","paramMap":{"handleInvalid":"keep","outputCol":"pickup_month_idx","inputCol":"pickup_month"},"defaultParamMap":{"stringOrderType":"frequencyDesc","handleInvalid":"error","outputCol":"StringIndexer_f2f6a128e7de__output"}}
