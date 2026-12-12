@@ -1,21 +1,55 @@
+# Python environments and generated files
 .venv/
-.spark_tmp
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Spark temporary files and local metastore
+.spark_tmp/
+spark-warehouse/
+metastore_db/
+.sparkStaging/
+derby.log
+
+# Local-only assignment reference documents
 assignment_requirements/
-__pycache__
 
 # data:
-data/interim/*
-data/local_exports/*
-data/processed/*
-data/raw/*
-data/reference/*
+data/interim/
+data/local_exports/
+data/processed/
+data/raw/
+data/reference/
 
 # results:
-results/analysis/*
-results/audit/*
-results/metrics/*
-results/predictions/all_models_test/*
+results/analysis/
+results/audit/
+results/metrics/
+results/predictions/*
+!results/predictions/.gitkeep
+results/figures/*
+!results/figures/.gitkeep
 
-#sql
-sql/
+# Trained model binaries are reproducible and can be large
+models/*
+!models/.gitkeep
+
+# Runtime logs and OS metadata
+logs/*.log
+*.log
+.DS_Store
+Thumbs.db
 
