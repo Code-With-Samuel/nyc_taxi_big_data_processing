@@ -1,0 +1,3 @@
+day_type,trip_count,avg_duration_minutes,median_duration_minutes,p90_duration_minutes
+Weekday,24510910,14.14639106014411,12.15,26.966666666666665
+Weekend,9120117,13.458357076632444,11.4,25.983333333333334

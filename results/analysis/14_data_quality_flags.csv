@@ -1,0 +1,10 @@
+check_group,flag,trips,share_pct
+borough,known borough,33400080,99.313
+borough,unknown borough,230947,0.687
+passenger,passenger_count 1-6,33389806,99.283
+passenger,passenger_count = 0,241157,0.717
+passenger,passenger_count > 6,64,0.000
+speed,implied speed 2-80 mph,33437197,99.424
+speed,implied speed < 2 mph,185357,0.551
+speed,implied speed > 80 mph,8473,0.025
+zone,zones matched,33631027,100.000

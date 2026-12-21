@@ -1,0 +1,11 @@
+stage,rule,rows_after_rule,removed_by_this_rule,rows_triggering_rule_alone
+initial_rows,All rows in unioned monthly files,48722602,,
+missing_timestamp,Null pickup or drop-off timestamp,48722602,0,0
+pickup_outside_study_period,"Pickup outside [2025-01-01 00:00:00, 2026-01-01 00:00:00)",48722573,29,29
+nonpositive_duration,Duration <= 0 minutes,48176269,546304,546304
+nonpositive_or_null_distance,trip_distance null or <= 0,46788862,1387407,1402958
+distance_above_cap,trip_distance > 100.0 miles,46786183,2679,2870
+passenger_count_invalid,passenger_count < 0 or > 9 (nulls retained),46786183,0,0
+null_in_any_trip_field,Null value in any of the 20 canonical TLC trip fields,36082515,10703668,11611894
+iqr_outliers_removed,Outside any configured measure's 1.5 x IQR fence,33631027,2451488,2451488
+final_retained_rows,Cleaned modelling dataset,33631027,,

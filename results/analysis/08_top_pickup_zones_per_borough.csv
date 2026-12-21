@@ -1,0 +1,29 @@
+PU_Borough,borough_rank,PULocationID,PU_Zone,trips,mean_duration_min,borough_share_pct
+Bronx,1,168,Mott Haven/Port Morris,4505,20.917854236034024,7.69
+Bronx,2,247,West Concourse,3884,21.63537161002403,6.63
+Bronx,3,69,East Concourse/Concourse Village,3600,25.154481481481472,6.14
+Bronx,4,159,Melrose South,3022,22.95991065519523,5.16
+Bronx,5,213,Soundview/Castle Hill,2705,27.219044978435008,4.62
+Brooklyn,1,65,Downtown Brooklyn/MetroTech,17007,17.083968365966946,6.10
+Brooklyn,2,97,Fort Greene,14680,18.25170072661218,5.27
+Brooklyn,3,66,DUMBO/Vinegar Hill,13988,19.01848489181202,5.02
+Brooklyn,4,33,Brooklyn Heights,12936,18.37810245310246,4.64
+Brooklyn,5,255,Williamsburg (North Side),12498,16.121500773457097,4.48
+EWR,1,1,Newark Airport,1244,3.918930868167203,100.00
+Manhattan,1,237,Upper East Side South,1852670,11.453010043162864,5.99
+Manhattan,2,161,Midtown Center,1736120,14.378697392269386,5.61
+Manhattan,3,236,Upper East Side North,1559920,11.457422538762547,5.04
+Manhattan,4,186,Penn Station/Madison Sq West,1335965,15.429714975067954,4.32
+Manhattan,5,162,Midtown East,1294786,13.82645253089447,4.18
+N/A,1,265,Outside of NYC,8536,8.812398469228372,100.00
+Queens,1,138,LaGuardia Airport,985314,25.301878656617724,43.53
+Queens,2,132,JFK Airport,958676,25.034270546045015,42.36
+Queens,3,70,East Elmhurst,101900,24.40563379129868,4.50
+Queens,4,226,Sunnyside,24784,17.11817772218637,1.10
+Queens,5,145,Long Island City/Hunters Point,17160,16.51178224553223,0.76
+Staten Island,1,6,Arrochar/Fort Wadsworth,480,13.176527777777778,64.69
+Staten Island,2,214,South Beach/Dongan Hills,43,19.6953488372093,5.80
+Staten Island,3,23,Bloomfield/Emerson Hill,32,14.586979166666666,4.31
+Staten Island,4,118,Heartland Village/Todt Hill,31,17.51451612903226,4.18
+Staten Island,5,221,Stapleton,30,12.309444444444443,4.04
+Unknown,1,264,N/A,68069,14.386321967415427,100.00

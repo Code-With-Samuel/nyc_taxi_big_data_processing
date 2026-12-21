@@ -1,0 +1,10 @@
+feature_x,feature_y,pearson_r
+trip_distance,trip_distance,1.0
+trip_distance,passenger_count,0.024336733600667217
+trip_distance,trip_duration_minutes,0.6968223743785944
+passenger_count,trip_distance,0.024336733600667213
+passenger_count,passenger_count,1.0
+passenger_count,trip_duration_minutes,0.027068910895261585
+trip_duration_minutes,trip_distance,0.6968223743785944
+trip_duration_minutes,passenger_count,0.027068910895261578
+trip_duration_minutes,trip_duration_minutes,1.0

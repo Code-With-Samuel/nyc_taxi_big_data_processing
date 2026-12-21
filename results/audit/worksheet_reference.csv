@@ -1,0 +1,21 @@
+worksheet,name,source_file,source_rows,sum_of_counts,expected_total,status
+1,Monthly trip volume,monthly_summary.csv,12,33631027,33631027,PASS
+2,Trip duration distribution,duration_histogram.csv,41,33631027,33631027,PASS
+3,Average duration by pickup hour,hourly_summary.csv,24,33631027,33631027,PASS
+4,Trip volume by pickup hour,hourly_summary.csv,24,33631027,33631027,PASS
+5,Trip volume by weekday,weekday_summary.csv,7,33631027,33631027,PASS
+6,Monthly average duration,monthly_summary.csv,12,33631027,33631027,PASS
+7,Weekend vs weekday,weekend_summary.csv,2,33631027,33631027,PASS
+8,Trip distance distribution,distance_histogram.csv,160,33631027,33631027,PASS
+9,Duration by distance band,distance_band_summary.csv,5,33631027,33631027,PASS
+10,Passenger count analysis,passenger_summary.csv,10,33631027,,INFO
+11,Trip duration categories,duration_category_summary.csv,3,33631027,33631027,PASS
+12,Pickup trips by borough,pickup_borough_summary.csv,8,33631027,33631027,PASS
+13,Drop-off trips by borough,dropoff_borough_summary.csv,8,33631027,33631027,PASS
+14,Pickup activity by zone (map),pickup_zone_metrics.csv,262,33631027,33631027,PASS
+15,Drop-off activity by zone (map),dropoff_zone_metrics.csv,261,33631027,33631027,PASS
+16,Average duration by zone (map),pickup_zone_metrics.csv,262,33631027,33631027,PASS
+17,Most frequent zone pairs,zone_pairs.csv,37583,33631027,33631027,PASS
+18,Model performance comparison,model_metrics.csv,11,,,INFO
+19,Actual vs predicted,actual_vs_predicted_bins.csv,7576,,,INFO
+20,Prediction error distribution,residual_histogram.csv,382,25223275,25223275,PASS

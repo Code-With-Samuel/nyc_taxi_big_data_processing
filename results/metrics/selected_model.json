@@ -1,0 +1,30 @@
+{
+  "selected_by_validation_MAE": "GBT",
+  "selected_params": {
+    "LinearRegression": {
+      "regParam": 0.01,
+      "elasticNetParam": 0.0
+    },
+    "DecisionTree": {
+      "maxDepth": 8,
+      "minInstancesPerNode": 100
+    },
+    "RandomForest": {
+      "numTrees": 100,
+      "maxDepth": 10
+    },
+    "GBT": {
+      "maxIter": 50,
+      "maxDepth": 5,
+      "stepSize": 0.05
+    }
+  },
+  "training_mean_minutes": 13.657805366667446,
+  "seed": 42,
+  "N": 33631027,
+  "n_train": 23541718,
+  "n_train_used_for_fitting": 1000000,
+  "max_train_rows": 1000000,
+  "n_valid": 5044654,
+  "n_test": 5044655
+}

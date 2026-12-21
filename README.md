@@ -1,32 +1,78 @@
 # NYC Yellow Taxi Big Data Processing
 
-This project processes the 2025 NYC Yellow Taxi trip records with PySpark. It includes data acquisition and quality checks, feature engineering, Spark SQL analysis, duration-regression models, Tableau-ready exports, and Matplotlib diagnostics.
+An end-to-end 2025 NYC Yellow Taxi analytics project built with **PySpark, MLlib, Spark SQL, Matplotlib, and Tableau**.
 
-The analysis uses the official 2025 monthly Yellow Taxi Parquet files and the taxi-zone reference data. Project paths, data-quality thresholds, Spark settings, and model settings are centralized in [`config.py`](./config.py).
+The pipeline:
 
-## What the project does
+- Downloads and validates official monthly taxi records.
+- Cleans trip data and joins taxi-zone information.
+- Runs 17 Spark SQL analyses.
+- Builds Tableau-ready exports.
+- Trains and compares trip-duration regression models.
+- Produces model diagnostics, visualizations, and worksheet reconciliation checks.
 
-1. Downloads the 12 monthly trip files and taxi-zone reference files when they are not already present.
-2. Checks monthly schemas and reference lookup quality, then combines the monthly inputs into a consistent dataset.
-3. Profiles data-quality conditions before applying the ordered cleaning rules and calculating trip duration.
-4. Joins pickup and drop-off taxi zones and creates calendar and model features.
-5. Runs 17 Spark SQL analyses covering demand, trip duration, distance, time patterns, boroughs, and zones.
-6. Exports aggregated CSV files for Tableau.
-7. Splits eligible records chronologically into training, validation, and test partitions; trains and selects duration regressors using validation MAE; then evaluates the selected model on the held-out test partition.
-8. Produces model diagnostics, additional Matplotlib visualizations, Tableau model exports, and worksheet reconciliation checks.
+## Project Screenshots
 
-## Requirements
+### Tableau dashboard
 
-- Python 3.11 is the notebook environment used by this project.
-- Java must be installed and available to PySpark.
-- The package dependencies are listed in [`requirements.txt`](./requirements.txt), including PySpark 3.5.8, Matplotlib, and Jupyter Notebook.
-- The full data pipeline uses local Spark. The default driver-memory setting is 8 GB; adjust it in your environment if your machine has different resources.
+![NYC Yellow Taxi Tableau Dashboard](./screenshots/tableau_dashboard/Screenshot%202026-12-19%20131949.png)
+
+### Spark UI
+
+![Spark UI Screenshot](./screenshots/spark_screenshots/Screenshot%202026-12-20%20090414.png)
+
+### Tableau worksheet
+
+![Tableau Worksheet Screenshot](./screenshots/tableau_worksheets/Screenshot%202026-12-19%20133417.png)
+
+### Model analysis
+
+<table>
+  <tr>
+    <td><img src="./results/figures/01_model_diagnostics/01_test_error_by_model.png" alt="Test error by model" width="420"></td>
+    <td><img src="./results/figures/01_model_diagnostics/02_actual_vs_predicted.png" alt="Actual vs predicted" width="420"></td>
+  </tr>
+  <tr>
+    <td><img src="./results/figures/06_advanced_model_diagnostics/33_learning_curve_best_model.png" alt="Learning curve" width="420"></td>
+    <td><img src="./results/figures/04_temporal_analysis/18_hour_vs_weekday_trip_count_heatmap.png" alt="Pickup volume heatmap" width="420"></td>
+  </tr>
+</table>
+
+## Technology Stack
+
+- **Python 3.11**
+- **PySpark 3.5.8** for local distributed processing
+- **Spark SQL** for trip analysis
+- **PySpark MLlib** for duration prediction
+- **Matplotlib** for diagnostic and exploratory figures
+- **Tableau** for interactive dashboards and worksheets
+- **Jupyter Notebook** for the numbered workflow
+
+## Pipeline Overview
+
+| Stage | Notebook | Main output |
+|---|---|---|
+| Environment | `00_record_environment.ipynb` | Runtime audit |
+| Download | `00a_download_data.ipynb` | Monthly and reference data |
+| Input checks | `02_inspect_months.ipynb`, `02b_inspect_zone_lookup.ipynb` | Schema and lookup audits |
+| Combine | `03_combine_months.ipynb` | Standardized monthly union |
+| Profile | `04a_profile_data.ipynb` | Pre-cleaning quality profile |
+| Clean | `04_clean_data_drop_nulls.ipynb` | Retained trips and cleaning audit |
+| Features | `05_zone_join_and_features.ipynb` | Zone and calendar features |
+| Spark SQL | `06_Spark_SQL_Taxi_Analysis.ipynb` | 17 analytical queries |
+| Tableau exports | `07_tableau_exports.ipynb` | Worksheet CSV extracts |
+| Modeling | `08_train_models.ipynb` | 70/15/15 split and fitted models |
+| Diagnostics | `09_model_diagnostics.ipynb` | Test errors and analysis figures |
+| Model exports | `10_tableau_model_exports.ipynb` | Model and residual exports |
+| Reconciliation | `11_worksheet_reference.ipynb` | Worksheet total checks |
+
+The interactive Spark UI check is in `scripts/01_spark_smoke_test.ipynb`. It is not included in the automated batch workflow.
 
 ## Setup
 
 Run commands from the repository root.
 
-### Windows PowerShell
+### Windows
 
 ```powershell
 py -3.11 -m venv .venv
@@ -44,13 +90,11 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-If PowerShell prevents virtual-environment activation, use the Python executable at `.venv\Scripts\python.exe` directly or follow your organization's PowerShell policy.
+Java must be installed and available to PySpark.
 
-## Run the workflow
+## Run the Workflow
 
-The pipeline scripts execute the main numbered notebooks in order and pause after profiling so you can review the quality report and thresholds before cleaning.
-
-### Windows PowerShell
+### Windows
 
 ```powershell
 .\run_all.ps1
@@ -62,101 +106,51 @@ The pipeline scripts execute the main numbered notebooks in order and pause afte
 bash run_all.sh
 ```
 
-The Spark smoke-test notebook (`scripts/01_spark_smoke_test.ipynb`) is intentionally not part of the batch pipeline. Run it separately when you want to inspect Spark's Jobs, Stages, and Executors UI; it pauses so you can capture screenshots.
+The batch scripts stop for review after the profiling stage. Run individual notebooks in numbered order when troubleshooting or reviewing a specific stage.
 
-You can also open individual notebooks in Jupyter and run their cells. Execute them from the repository environment and follow the numbered order. A downstream notebook requires the outputs of its upstream stages.
+## Key Outputs
 
-### Pipeline order
+- `data/raw/yellow_taxi/` - official monthly trip Parquet files
+- `data/reference/` - taxi-zone lookup and boundary data
+- `data/interim/yellow_taxi_2025_union/` - standardized union
+- `data/processed/yellow_taxi_2025_cleaned/` - cleaned trips
+- `data/processed/modelling_features/` - zone and calendar features
+- `data/processed/model_split_70_15_15/` - chronological train, validation, and test splits
+- `data/local_exports/` - Tableau CSV exports
+- `models/` - fitted MLlib model artifacts
+- `results/metrics/` - model metrics
+- `results/predictions/` - test predictions
+- `results/figures/` - exploratory and model-diagnostic PNG files
+- `results/audit/` - environment, quality, download, and reconciliation reports
+- `tableau/` - Tableau workbook and dashboard resources
+- `screenshots/` - Spark and Tableau evidence
 
-| Stage | Notebook | Purpose |
-|---|---|---|
-| Environment | `00_record_environment.ipynb` | Record runtime and machine details for reproducibility. |
-| Download | `00a_download_data.ipynb` | Fetch missing 2025 monthly files and taxi-zone references. |
-| Input checks | `02_inspect_months.ipynb`, `02b_inspect_zone_lookup.ipynb` | Review monthly schema/counts and taxi-zone lookup quality. |
-| Combine | `03_combine_months.ipynb` | Standardize and union monthly records. |
-| Profile | `04a_profile_data.ipynb` | Audit data-quality triggers and distributions before cleaning. |
-| Clean and feature | `04_clean_data_drop_nulls.ipynb`, `05_zone_join_and_features.ipynb` | Apply quality rules, derive duration, join taxi zones, and create features. |
-| Analysis and exports | `06_Spark_SQL_Taxi_Analysis.ipynb`, `07_tableau_exports.ipynb` | Run Spark SQL analyses and create Tableau CSVs. |
-| Modeling | `08_train_models.ipynb` | Create chronological splits, fit candidate regressors, select by validation MAE, and evaluate on test data. |
-| Diagnostics and reconciliation | `09_model_diagnostics.ipynb`, `10_tableau_model_exports.ipynb`, `11_worksheet_reference.ipynb` | Review test errors, export model results, and check worksheet totals. |
+## Project Configuration
 
-## Matplotlib visualizations
+[`config.py`](./config.py) centralizes project paths, cleaning thresholds, Spark resources, and modelling settings.
 
-The existing [`09_model_diagnostics.ipynb`](./scripts/09_model_diagnostics.ipynb) notebook generates both the original model diagnostics and the additional visualizations. It runs after model training in the full workflow and can also be run on its own once the cleaned data, feature dataset, taxi-zone lookup, test predictions, selected-model metadata, and train/validation splits are available.
+Important environment overrides:
 
-The additional PNG figures are saved under `results/figures/` in these subfolders:
+- `NYC_TAXI_RAW_DIR` - raw-data location
+- `NYC_TAXI_EXPECTED_FILES` - expected monthly file count
+- `SPARK_DRIVER_MEMORY` - local Spark driver memory
+- `SPARK_SHUFFLE_PARTITIONS` - Spark shuffle partition count
+- `SPARK_LOCAL_DIR` - Spark temporary directory
+- `NYC_TAXI_MAX_TRAIN_ROWS` - maximum model-training sample
 
-- `01_model_diagnostics`: overall model comparison, actual-vs-predicted, residual, MAE, and feature-importance figures.
-- `02_distributions`: histograms and empirical cumulative distribution plots.
-- `03_comparative_analysis`: borough/vendor/payment comparisons and taxi-zone rankings.
-- `04_temporal_analysis`: weekday/hour heatmaps, a daily calendar, and demand profiles.
-- `05_relationship_analysis`: correlation, 3D, joint, and hexbin plots.
-- `06_advanced_model_diagnostics`: selected-model residual plots and a learning curve.
+## Reproducibility Notes
 
-The learning-curve stage refits the already selected model on increasing subsets of the training split and evaluates those fits against the existing validation split. Its maximum sample size is capped at 250,000 rows by default. Review `LEARNING_CURVE_MAX_ROWS` in the notebook before running it on a resource-constrained machine. These stages do not overwrite the cleaned data, feature data, saved models, or predictions. They write additional figures to dedicated subfolders and replace those generated PNG files if run again.
-
-The sampled histograms include Gaussian KDE overlays. The plotting functions sample bounded subsets where collecting individual trip rows is needed; Spark-side aggregates are used for the temporal summaries, zone rankings, and payment mix.
-
-## Data, configuration, and outputs
-
-### Input data
-
-By default, the download notebook stores data under:
-
-- `data/raw/yellow_taxi/` — monthly trip Parquet files.
-- `data/reference/` — taxi-zone lookup and boundary files.
-
-The notebook preserves existing destination files rather than replacing them. If you have supplied source files already, put them in the configured locations before running the relevant notebook.
-
-### Main generated data and reports
-
-- `data/interim/yellow_taxi_2025_union/` — standardized union of monthly inputs.
-- `data/processed/yellow_taxi_2025_cleaned/` — records retained by the cleaning stage, with the derived duration target.
-- `data/processed/modelling_features/` — zone-enriched features for analysis and modeling.
-- `data/processed/model_split_70_15_15/` — chronological training, validation, and test partitions.
-- `results/audit/` — environment, input, data-quality, and worksheet reconciliation records.
-- `results/metrics/` and `results/predictions/` — model metrics, selected-model information, and test predictions.
-- `results/figures/` — existing model diagnostics and the additional Matplotlib figures.
-- `data/local_exports/` — compact CSV exports for Tableau.
-- `models/` — fitted model artifacts.
-
-These are generated outputs; rerun the appropriate preceding notebook if a required output is missing.
-
-### Configuration
-
-Change project constants in `config.py` rather than editing paths or thresholds in individual notebooks. Supported environment overrides include:
-
-- `NYC_TAXI_RAW_DIR` and `NYC_TAXI_EXPECTED_FILES` for raw-data location and expected monthly file count.
-- `SPARK_DRIVER_MEMORY`, `SPARK_SHUFFLE_PARTITIONS`, and `SPARK_LOCAL_DIR` for local Spark resources.
-- `NYC_TAXI_MAX_TRAIN_ROWS` for the maximum training sample used during model fitting.
-
-The project uses UTC as Spark's session timezone so timezone-naive pickup timestamps are treated as the recorded NYC wall-clock values for the calendar features and trip durations.
-
-## Project layout
-
-```text
-.
-├── assignment_requirements/   # Local assignment/reference documents
-├── common.py                  # Shared Spark and CSV helpers
-├── config.py                  # Paths, thresholds, Spark, and model settings
-├── data/                      # Raw and generated datasets
-├── models/                    # Trained model artifacts
-├── reports/                   # Report outputs
-├── requirements.txt
-├── results/                   # Audits, metrics, predictions, and figures
-├── run_all.ps1                # Windows batch workflow
-├── run_all.sh                 # Linux/macOS batch workflow
-├── scripts/                   # Numbered Jupyter workflow, including diagnostics and visualizations
-├── sql/                       # SQL analysis reference queries
-├── tableau/                   # Tableau-related project resources
-└── screenshots/               # Captured Spark UI screenshots
-```
+- Data is split chronologically: 70% train, 15% validation, 15% test.
+- Validation MAE selects the model and hyperparameters.
+- The held-out test partition is evaluated once after selection.
+- Spark uses UTC while processing the source timestamps as recorded NYC wall-clock values.
+- Generated outputs should be recreated from the corresponding upstream notebook when missing.
 
 ## Troubleshooting
 
-- **A required output is missing:** run the earlier stage named in the error message, then retry the downstream notebook or script.
-- **Monthly input count does not match:** check that all expected 2025 monthly Parquet files are in the configured raw-data directory.
-- **Spark cannot find Java or fails to start:** install a Java runtime supported by your PySpark version and verify that it is available in the active terminal.
-- **Spark runs out of memory or is too slow:** reduce the training or visualization sample caps where appropriate, or adjust the Spark resource settings in `config.py` and environment variables for your machine.
-- **No figures are produced:** check the diagnostics notebook's prerequisite paths and the required columns in the saved Parquet/prediction data; run the associated upstream stages first.
+- **Missing Java:** install Java and confirm it is available in the active terminal.
+- **Missing outputs:** run the required earlier numbered notebook first.
+- **Monthly file mismatch:** confirm all 12 2025 monthly Parquet files are in `data/raw/yellow_taxi/`.
+- **Low memory:** reduce `NYC_TAXI_MAX_TRAIN_ROWS` or increase available Spark memory.
+- **No figures:** verify upstream cleaned data, feature data, predictions, and model metadata exist.
 

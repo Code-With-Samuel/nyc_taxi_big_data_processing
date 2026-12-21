@@ -1,0 +1,5 @@
+check,value
+rows,48722602
+distinct_rows,48722601
+exact_duplicates,1
+candidate_key_duplicate_groups,721664

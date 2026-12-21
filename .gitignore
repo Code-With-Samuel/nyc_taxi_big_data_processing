@@ -24,24 +24,15 @@ metastore_db/
 .sparkStaging/
 derby.log
 
-# Local-only assignment reference documents
-assignment_requirements/
-
 # data:
 data/interim/
-data/local_exports/
 data/processed/
 data/raw/
 data/reference/
 
 # results:
-results/analysis/
-results/audit/
-results/metrics/
 results/predictions/*
-!results/predictions/.gitkeep
-results/figures/*
-!results/figures/.gitkeep
+
 
 # Trained model binaries are reproducible and can be large
 models/*
@@ -52,6 +43,3 @@ logs/*.log
 *.log
 .DS_Store
 Thumbs.db
-
-sql/
-assignment_requirements/

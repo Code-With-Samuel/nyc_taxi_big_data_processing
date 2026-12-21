@@ -1,0 +1,13 @@
+file,rows,n_columns,missing_columns,extra_columns,case_differences,min_pickup,max_pickup,supplied_rows,difference_vs_supplied
+yellow_tripdata_2025-01.parquet,3475226,20,"","",Airport_fee,2024-12-31 20:47:55,2025-02-01 00:00:44,3475226,0
+yellow_tripdata_2025-02.parquet,3577543,20,"","",Airport_fee,2025-01-31 22:22:53,2025-03-01 00:06:32,3577543,0
+yellow_tripdata_2025-03.parquet,4145257,20,"","",Airport_fee,2007-12-05 18:45:00,2025-04-01 00:00:17,4145257,0
+yellow_tripdata_2025-04.parquet,3970553,20,"","",Airport_fee,2025-03-31 23:45:01,2025-05-01 00:48:13,3970553,0
+yellow_tripdata_2025-05.parquet,4591845,20,"","",Airport_fee,2009-01-01 00:20:39,2025-06-01 00:04:31,4591845,0
+yellow_tripdata_2025-06.parquet,4322960,20,"","",Airport_fee,2025-05-31 22:34:26,2025-06-30 23:59:59,4322960,0
+yellow_tripdata_2025-07.parquet,3898963,20,"","",Airport_fee,2009-01-01 08:52:26,2025-07-31 23:59:59,3898963,0
+yellow_tripdata_2025-08.parquet,3574091,20,"","",Airport_fee,2009-01-01 12:52:15,2025-09-01 00:00:29,3574091,0
+yellow_tripdata_2025-09.parquet,4251015,20,"","",Airport_fee,2025-08-31 23:45:38,2025-10-01 00:00:11,4251015,0
+yellow_tripdata_2025-10.parquet,4428699,20,"","",Airport_fee,2025-09-30 22:54:51,2025-11-01 00:32:12,4428699,0
+yellow_tripdata_2025-11.parquet,4181444,20,"","",Airport_fee,2008-12-31 23:04:21,2025-11-30 23:59:59,4181444,0
+yellow_tripdata_2025-12.parquet,4305006,20,"","",Airport_fee,2025-11-30 20:48:56,2025-12-31 23:59:59,4305006,0

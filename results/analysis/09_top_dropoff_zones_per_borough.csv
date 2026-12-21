@@ -1,0 +1,29 @@
+DO_Borough,borough_rank,DOLocationID,DO_Zone,trips,borough_share_pct
+Bronx,1,168,Mott Haven/Port Morris,17680,11.15
+Bronx,2,220,Spuyten Duyvil/Kingsbridge,10506,6.62
+Bronx,3,247,West Concourse,10416,6.57
+Bronx,4,69,East Concourse/Concourse Village,9410,5.93
+Bronx,5,200,Riverdale/North Riverdale/Fieldston,8435,5.32
+Brooklyn,1,33,Brooklyn Heights,82613,7.23
+Brooklyn,2,112,Greenpoint,76465,6.69
+Brooklyn,3,255,Williamsburg (North Side),74766,6.54
+Brooklyn,4,256,Williamsburg (South Side),68229,5.97
+Brooklyn,5,181,Park Slope,63603,5.56
+EWR,1,1,Newark Airport,50424,100.00
+Manhattan,1,236,Upper East Side North,1647562,5.37
+Manhattan,2,237,Upper East Side South,1631505,5.32
+Manhattan,3,161,Midtown Center,1346585,4.39
+Manhattan,4,230,Times Sq/Theatre District,1018154,3.32
+Manhattan,5,170,Murray Hill,1017523,3.32
+N/A,1,265,Outside of NYC,105285,100.00
+Queens,1,138,LaGuardia Airport,335069,23.91
+Queens,2,132,JFK Airport,153572,10.96
+Queens,3,145,Long Island City/Hunters Point,74250,5.30
+Queens,4,7,Astoria,71608,5.11
+Queens,5,226,Sunnyside,48805,3.48
+Staten Island,1,6,Arrochar/Fort Wadsworth,635,18.59
+Staten Island,2,221,Stapleton,381,11.15
+Staten Island,3,118,Heartland Village/Todt Hill,323,9.46
+Staten Island,4,214,South Beach/Dongan Hills,303,8.87
+Staten Island,5,23,Bloomfield/Emerson Hill,289,8.46
+Unknown,1,264,N/A,85480,100.00

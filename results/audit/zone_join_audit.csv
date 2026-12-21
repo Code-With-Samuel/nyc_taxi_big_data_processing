@@ -1,0 +1,7 @@
+check,value
+rows_before_join,33631027
+rows_after_join,33631027
+lookup_rows,265
+lookup_distinct_ids,265
+unmatched_pickup_rows,0
+unmatched_dropoff_rows,0
