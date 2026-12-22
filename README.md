@@ -8,7 +8,7 @@ The pipeline:
 - Cleans trip data and joins taxi-zone information.
 - Runs 17 Spark SQL analyses.
 - Builds Tableau-ready exports.
-- Trains and compares trip-duration regression models.
+- Fits a default Linear Regression baseline before tuning, then compares it with tuned trip-duration regression models.
 - Produces model diagnostics, visualizations, and worksheet reconciliation checks.
 
 ## Project Screenshots
@@ -141,6 +141,7 @@ Important environment overrides:
 ## Reproducibility Notes
 
 - Data is split chronologically: 70% train, 15% validation, 15% test.
+- A default Linear Regression model is fit before tuning on the same prepared features and bounded training sample; test metrics compare it with the tuned models.
 - Validation MAE selects the model and hyperparameters.
 - The held-out test partition is evaluated once after selection.
 - Spark uses UTC while processing the source timestamps as recorded NYC wall-clock values.
