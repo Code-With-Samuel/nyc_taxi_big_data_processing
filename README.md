@@ -8,7 +8,7 @@ The pipeline:
 - Cleans trip data and joins taxi-zone information.
 - Runs 17 Spark SQL analyses.
 - Builds Tableau-ready exports.
-- Evaluates a mean-prediction benchmark and fits an untuned, default Linear Regression baseline before comparing both with tuned trip-duration models.
+- Trains and compares trip-duration regression models.
 - Produces model diagnostics, visualizations, and worksheet reconciliation checks.
 
 ## Project Screenshots
@@ -61,9 +61,9 @@ The pipeline:
 | Features | `05_zone_join_and_features.ipynb` | Zone and calendar features |
 | Spark SQL | `06_Spark_SQL_Taxi_Analysis.ipynb` | 17 analytical queries |
 | Tableau exports | `07_tableau_exports.ipynb` | Worksheet CSV extracts |
-| Modeling | `08_train_models.ipynb` | 70/15/15 split, mean benchmark, default Linear Regression baseline, and tuned models |
-| Diagnostics | `09_model_diagnostics.ipynb` | Held-out test comparison of both baselines and tuned models, plus analysis figures |
-| Model exports | `10_tableau_model_exports.ipynb` | Tableau metric, prediction, and residual exports for both baselines and tuned models |
+| Modeling | `08_train_models.ipynb` | 70/15/15 split and fitted models |
+| Diagnostics | `09_model_diagnostics.ipynb` | Test errors and analysis figures |
+| Model exports | `10_tableau_model_exports.ipynb` | Model and residual exports |
 | Reconciliation | `11_worksheet_reference.ipynb` | Worksheet total checks |
 
 The interactive Spark UI check is in `scripts/01_spark_smoke_test.ipynb`. It is not included in the automated batch workflow.
@@ -117,8 +117,8 @@ The batch scripts stop for review after the profiling stage. Run individual note
 - `data/processed/modelling_features/` - zone and calendar features
 - `data/processed/model_split_70_15_15/` - chronological train, validation, and test splits
 - `data/local_exports/` - Tableau CSV exports
-- `models/` - fitted MLlib model artifacts, including the default `LinearRegressionBase`
-- `results/metrics/` - metrics for the mean benchmark, default Linear Regression baseline, and tuned models
+- `models/` - fitted MLlib model artifacts
+- `results/metrics/` - model metrics
 - `results/predictions/` - test predictions
 - `results/figures/` - exploratory and model-diagnostic PNG files
 - `results/audit/` - environment, quality, download, and reconciliation reports
@@ -141,9 +141,7 @@ Important environment overrides:
 ## Reproducibility Notes
 
 - Data is split chronologically: 70% train, 15% validation, 15% test.
-- `MeanBaseline` predicts the training-set average duration and is retained as a simple benchmark.
-- `LinearRegressionBase` uses the default MLlib Linear Regression estimator on the actual prepared features and bounded training sample; it is evaluated separately from the tuned `LinearRegression`.
-- Validation MAE selects the best hyperparameters for each tuned model and the overall model used for downstream diagnostics.
+- Validation MAE selects the model and hyperparameters.
 - The held-out test partition is evaluated once after selection.
 - Spark uses UTC while processing the source timestamps as recorded NYC wall-clock values.
 - Generated outputs should be recreated from the corresponding upstream notebook when missing.
